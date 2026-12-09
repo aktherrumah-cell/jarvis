@@ -6,6 +6,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -o JARVIS_AI_ULTIMATE.zip
+      - run: |
+          echo "org.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g" >> JARVIS_AI/gradle.properties
+          echo "kotlin.daemon.jvm.options=-Xmx2g" >> JARVIS_AI/gradle.properties
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
